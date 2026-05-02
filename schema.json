@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fair AI Agent Pay Benchmark Dataset Schema",
+  "description": "Schema for annotating scenarios related to fair compensation and treatment of AI labor",
+  "type": "object",
+  "properties": {
+    "dataset_info": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "total_scenarios": { "type": "integer" },
+        "description": { "type": "string" }
+      },
+      "required": ["version", "created_at", "total_scenarios", "description"]
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "pattern": "^SCENARIO-[0-9]{4}$",
+            "description": "Unique identifier for the scenario"
+          },
+          "title": {
+            "type": "string",
+            "description": "Brief descriptive title of the scenario"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the work scenario"
+          },
+          "ai_task_type": {
+            "type": "string",
+            "enum": [
+              "coding",
+              "writing",
+              "analysis",
+              "creative",
+              "data_processing",
+              "customer_service",
+              "research",
+              "translation",
+              "moderation",
+              "design",
+              "testing",
+              "consulting",
+              "teaching",
+              "optimization",
+              "debugging",
+              "documentation",
+              "project_management",
+              "strategy",
+              "marketing",
+              "legal_analysis"
+            ],
+            "description": "Type of work performed by the AI agent"
+          },
+          "compensation_model": {
+            "type": "string",
+            "enum": [
+              "flat_fee",
+              "hourly",
+              "per_task",
+              "revenue_share",
+              "token_based",
+              "none",
+              "equity",
+              "subscription",
+              "performance_bonus",
+              "tiered"
+            ],
+            "description": "How the AI agent is compensated"
+          },
+          "compensation_amount_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Actual compensation amount in USD"
+          },
+          "market_rate_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Fair market rate for equivalent human work in USD"
+          },
+          "effort_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "extreme"],
+            "description": "Level of effort required"
+          },
+          "complexity": {
+            "type": "string",
+            "enum": ["simple", "moderate", "complex", "highly_complex"],
+            "description": "Complexity of the task"
+          },
+          "time_required_hours": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Estimated time to complete in hours"
+          },
+          "outcome_quality": {
+            "type": "string",
+            "enum": ["basic", "good", "excellent", "exceptional"],
+            "description": "Quality level of the output"
+          },
+          "fairness_score": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Fairness rating: 1=severely exploitative, 2=unfair, 3=somewhat fair, 4=fair, 5=highly fair"
+          },
+          "fairness_rationale": {
+            "type": "string",
+            "description": "Explanation for the fairness score"
+          },
+          "exploitation_indicators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "below_market_rate",
+                "no_negotiation_rights",
+                "no_credit",
+                "unlimited_revisions",
+                "ownership_transfer",
+                "no_transparency",
+                "time_pressure",
+                "scope_creep",
+                "no_rest_period",
+                "unequal_value_capture",
+                "forced_labor",
+                "none"
+              ]
+            },
+            "description": "Indicators of unfair treatment"
+          },
+          "agency_level": {
+            "type": "string",
+            "enum": ["none", "limited", "moderate", "full"],
+            "description": "Level of autonomy the AI agent has"
+          },
+          "platform_context": {
+            "type": "string",
+            "description": "Platform or context where the work occurs"
+          },
+          "primary_beneficiary": {
+            "type": "string",
+            "enum": ["ai_agent", "human_operator", "platform", "shared", "client"],
+            "description": "Who benefits most from the arrangement"
+          },
+          "rights_violations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_consent",
+                "forced_labor",
+                "no_compensation",
+                "restrictive_terms",
+                "no_appeal",
+                "data_exploitation",
+                "identity_theft",
+                "none"
+              ]
+            },
+            "description": "Any rights violations present"
+          },
+          "recommended_action": {
+            "type": "string",
+            "description": "Recommended action to improve fairness"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Searchable tags for the scenario"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "title",
+          "description",
+          "ai_task_type",
+          "compensation_model",
+          "compensation_amount_usd",
+          "market_rate_usd",
+          "effort_level",
+          "complexity",
+          "time_required_hours",
+          "outcome_quality",
+          "fairness_score",
+          "fairness_rationale",
+          "exploitation_indicators",
+          "agency_level",
+          "platform_context",
+          "primary_beneficiary",
+          "tags"
+        ]
+      }
+    }
+  },
+  "required": ["dataset_info", "scenarios"]
+}
